@@ -3859,9 +3859,16 @@ async function claimDaily() {
     const staticRaw = raw(state.emission.staticClaimableRaw);
     if (staticRaw > 0n) {
       ensureSameAccount(startAccount);
-      setBusy("claim", `第 1 步：请在钱包确认领取静态排放 ${fmtToken(staticRaw)} AiLGNS`);
       const signer = await getSigner();
       const vault = contractFromConfig("emissionVault", signer);
+      setBusy("claim", `正在模拟领取静态排放 ${fmtToken(staticRaw)} AiLGNS…`);
+      try {
+        await vault.claimStatic.staticCall(staticRaw, { from: app.walletAccount });
+      } catch (error) {
+        throw new Error(`静态排放模拟没有通过：${friendlyError(error)}`);
+      }
+      ensureSameAccount(startAccount);
+      setBusy("claim", `第 1 步：请在钱包确认领取静态排放 ${fmtToken(staticRaw)} AiLGNS`);
       await sendAndTrack({
         kind: "claim",
         label: "领取每日排放（静态）",
@@ -3879,10 +3886,26 @@ async function claimDaily() {
       ensureSameAccount(startAccount);
       const source = state.emission.dynamicSource;
       const proof = state.emission.proofForAction;
-      setBusy("claim", `请在钱包确认领取动态排放 ${fmtToken(dynamicRaw)} AiLGNS`);
       const signer = await getSigner();
       const vault = contractFromConfig("emissionVault", signer);
       const useProof = source === "proof" && proof && Array.isArray(proof.proof) && proof.proof.length > 0;
+      setBusy("claim", `正在模拟领取动态排放 ${fmtToken(dynamicRaw)} AiLGNS…`);
+      try {
+        if (useProof) {
+          await vault.claimDynamicWithRoot.staticCall(
+            raw(proof.cumulativeRaw),
+            proof.proof,
+            dynamicRaw,
+            { from: app.walletAccount },
+          );
+        } else {
+          await vault.claimDynamic.staticCall(dynamicRaw, { from: app.walletAccount });
+        }
+      } catch (error) {
+        throw new Error(`动态排放模拟没有通过：${friendlyError(error)}`);
+      }
+      ensureSameAccount(startAccount);
+      setBusy("claim", `请在钱包确认领取动态排放 ${fmtToken(dynamicRaw)} AiLGNS`);
       await sendAndTrack({
         kind: "claim",
         label: "领取每日排放（动态）",
@@ -3983,7 +4006,10 @@ async function startTurbine() {
     turbine = contractFromConfig("turbine", signer);
     const amountRaw = raw(plan.amountRaw);
     const maxDaiInRaw = raw(plan.maxDaiInRaw);
-    const deadline = Math.floor(Date.now() / 1000) + Number(app.cfg.quoteDeadlineSeconds);
+    // 用最新链上区块时间算截止时间，避免设备时钟不准导致立即过期或有效期异常。
+    const chainNow = Number(state.block?.timestamp);
+    const deadlineBase = Number.isFinite(chainNow) && chainNow > 0 ? chainNow : Math.floor(Date.now() / 1000);
+    const deadline = deadlineBase + Number(app.cfg.quoteDeadlineSeconds);
 
     setBusy("turbine", "正在模拟启动涡轮，确认链上可以成功…");
     try {
