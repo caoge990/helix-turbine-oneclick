@@ -2840,9 +2840,63 @@ a {
             <p class="card-foot" id="claimFoot">一次点击；如需同时领取静态和动态，钱包会依次请你确认。</p>
           </article>
 
+          <article class="action-card action-card--liquidity" id="cardLiquidity" aria-labelledby="liquidityTitle">
+            <div class="card-top">
+              <div class="step-tag"><span class="step-num">02</span><span>流动性奖励</span></div>
+              <span class="status-pill" id="liquidityStatus">等待连接</span>
+            </div>
+            <div class="card-head">
+              <div class="card-copy">
+                <h2 id="liquidityTitle">Gauge LP 奖励，单独领</h2>
+                <p class="card-desc">AiLGNS / LGNS 池的 Gauge 质押份额、生效状态与可领取 AiLGNS。流动性奖励独立于每日静态和动态排放。</p>
+              </div>
+              <div class="metric-main metric-main--violet">
+                <span class="metric-label">可领取流动性奖励</span>
+                <div class="metric-value"><span id="liquidityReward">—</span><small>AiLGNS</small></div>
+              </div>
+            </div>
+
+            <div class="lp-overview">
+              <div class="lp-total">
+                <span class="lp-label">Gauge 质押 LP 合计</span>
+                <div class="lp-total-value"><strong id="lpStaked">—</strong><small>LP</small></div>
+              </div>
+              <div class="lp-split">
+                <div class="lp-part is-active">
+                  <span class="lp-part-label">已生效</span>
+                  <div class="lp-part-value"><strong id="lpActive">—</strong><small>LP</small></div>
+                  <span class="lp-part-note">已参与当前协议日排放</span>
+                </div>
+                <div class="lp-part is-pending">
+                  <span class="lp-part-label">待生效</span>
+                  <div class="lp-part-value"><strong id="lpPending">—</strong><small>LP</small></div>
+                  <span class="lp-part-note">已存入 Gauge，等待下一协议日</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="lp-meta-row">
+              <span>钱包里未质押 LP <strong><span id="lpWallet">—</span> LP</strong></span>
+              <span>当前协议日 <strong id="lpCurrentDay">—</strong></span>
+              <span>更新于 <strong id="lpUpdated">—</strong></span>
+            </div>
+
+            <div class="lp-history-head">
+              <h3>每笔 Gauge 存入份额</h3>
+              <span id="lpHistoryCount">— 笔</span>
+            </div>
+            <ul class="lp-deposits" id="lpDeposits"></ul>
+            <p class="lp-empty" id="lpEmpty">连接钱包后查看每一笔 Gauge 存入份额。</p>
+            <p class="lp-warning" id="lpHistoryWarning" hidden></p>
+
+            <p class="inline-hint" id="liquidityHint">连接钱包后查看 Gauge LP 份额与可领取奖励。</p>
+            <button class="btn btn-liquidity btn-wide" id="btnClaimLiquidity" type="button" disabled>连接钱包后领取流动性奖励</button>
+            <p class="card-foot" id="liquidityFoot">流动性奖励独立领取：调用 GaugeManager.claim(pair)，不会退出质押本金，也不会动到每日静态/动态排放。</p>
+          </article>
+
           <article class="action-card action-card--turbo" id="cardTurbine" aria-labelledby="turboTitle">
             <div class="card-top">
-              <div class="step-tag"><span class="step-num">02</span><span>一键涡轮</span></div>
+              <div class="step-tag"><span class="step-num">03</span><span>一键涡轮</span></div>
               <span class="status-pill" id="turboStatus">等待连接</span>
             </div>
             <div class="card-head">
@@ -2940,7 +2994,7 @@ a {
 
           <article class="action-card action-card--unlock" id="cardUnlock" aria-labelledby="unlockTitle">
             <div class="card-top">
-              <div class="step-tag"><span class="step-num">03</span><span>24 小时解锁</span></div>
+              <div class="step-tag"><span class="step-num">04</span><span>24 小时解锁</span></div>
               <span class="status-pill" id="unlockStatus">等待连接</span>
             </div>
             <div class="card-head">
@@ -2960,60 +3014,6 @@ a {
             <p class="inline-hint" id="unlockHint">连接钱包后查看锁仓中与已解锁的额度。</p>
             <button class="btn btn-unlock btn-wide" id="btnUnlock" type="button" disabled>连接钱包后领取</button>
             <p class="card-foot" id="unlockFoot">只领取已满 24 小时且尚未领取的锁仓；不会动到仍在锁仓中的部分。</p>
-          </article>
-
-          <article class="action-card action-card--liquidity" id="cardLiquidity" aria-labelledby="liquidityTitle">
-            <div class="card-top">
-              <div class="step-tag"><span class="step-num">04</span><span>流动性奖励</span></div>
-              <span class="status-pill" id="liquidityStatus">等待连接</span>
-            </div>
-            <div class="card-head">
-              <div class="card-copy">
-                <h2 id="liquidityTitle">Gauge LP 奖励，单独领</h2>
-                <p class="card-desc">AiLGNS / LGNS 池的 Gauge 质押份额、生效状态与可领取 AiLGNS。流动性奖励独立于每日静态和动态排放。</p>
-              </div>
-              <div class="metric-main metric-main--violet">
-                <span class="metric-label">可领取流动性奖励</span>
-                <div class="metric-value"><span id="liquidityReward">—</span><small>AiLGNS</small></div>
-              </div>
-            </div>
-
-            <div class="lp-overview">
-              <div class="lp-total">
-                <span class="lp-label">Gauge 质押 LP 合计</span>
-                <div class="lp-total-value"><strong id="lpStaked">—</strong><small>LP</small></div>
-              </div>
-              <div class="lp-split">
-                <div class="lp-part is-active">
-                  <span class="lp-part-label">已生效</span>
-                  <div class="lp-part-value"><strong id="lpActive">—</strong><small>LP</small></div>
-                  <span class="lp-part-note">已参与当前协议日排放</span>
-                </div>
-                <div class="lp-part is-pending">
-                  <span class="lp-part-label">待生效</span>
-                  <div class="lp-part-value"><strong id="lpPending">—</strong><small>LP</small></div>
-                  <span class="lp-part-note">已存入 Gauge，等待下一协议日</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="lp-meta-row">
-              <span>钱包里未质押 LP <strong><span id="lpWallet">—</span> LP</strong></span>
-              <span>当前协议日 <strong id="lpCurrentDay">—</strong></span>
-              <span>更新于 <strong id="lpUpdated">—</strong></span>
-            </div>
-
-            <div class="lp-history-head">
-              <h3>每笔 Gauge 存入份额</h3>
-              <span id="lpHistoryCount">— 笔</span>
-            </div>
-            <ul class="lp-deposits" id="lpDeposits"></ul>
-            <p class="lp-empty" id="lpEmpty">连接钱包后查看每一笔 Gauge 存入份额。</p>
-            <p class="lp-warning" id="lpHistoryWarning" hidden></p>
-
-            <p class="inline-hint" id="liquidityHint">连接钱包后查看 Gauge LP 份额与可领取奖励。</p>
-            <button class="btn btn-liquidity btn-wide" id="btnClaimLiquidity" type="button" disabled>连接钱包后领取流动性奖励</button>
-            <p class="card-foot" id="liquidityFoot">流动性奖励独立领取：调用 GaugeManager.claim(pair)，不会退出质押本金，也不会动到每日静态/动态排放。</p>
           </article>
         </section>
 
